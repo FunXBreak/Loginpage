@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SignUp Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cambria;
+        }
+        @media screen and (max-width:700px){
+            .formbox{
+                width:100%;
+                
+            }
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to bottom, white, hotpink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .formbox {
+            width: 300px;
+            padding: 20px;
+            border-radius: 30px;
+            border: 1px solid deeppink;
+            background-color: deeppink;
+            box-shadow: 0px 0px 30px rgba(0,0,0,0.9);
+        }
+
+        header h1 {
+            text-align: center;
+            color: #000;
+        }
+
+        .formbox form {
+            margin: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            outline: none;
+            border: none;
+            border-radius: 4px;
+            background-color: lightpink;
+            font-size: 15px;
+            text-align: center;
+            display: block;
+            transition: 0.4s;
+        }
+
+        a {
+            text-decoration: none;
+            color: lightpink;
+        }
+
+        input[type="button"] {
+            background-color: lightpink;
+            font-size: 20px;
+            font-weight: 1000;
+            cursor: pointer;
+            margin-bottom: 10px;
+            margin-top: 25px;
+        }
+
+        input[type="button"]:hover {
+            background-color: hotpink;
+            transition: 0.5s;
+            border-radius: 50%;
+        }
+
+        a:hover {
+            text-decoration: underline lightpink 2px;
+            text-underline-offset: 3px;
+        }
+        .signup {
+            text-align: center;
+            font-weight: 100;
+            
+        }
+        .signup a{
+            font-size:16px;
+            margin-left:10px;
+            font-weight:1000;
+        }
+        input[type="text"], #register{
+            display:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="formbox">
+            <header>
+                <h1 id="title">Login</h1>
+            </header>
+            <form action="">
+                <input type="text" placeholder="First Name" id="firstname">
+                <input type="text" placeholder="Last Name" id="lastname">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Password">
+
+                <a href="#">Forgot password</a>
+                <input id="login" type="button" value="Login">
+                <input id="register" type="button" value="Register">
+
+                <p id="signup"class="signup">Not a member<a href="#">Sign Up</a></p>
+                <!--<p id="signin" class="signup">Have an account<a href="#">Sign In</a></p>-->
+
+            </form>
+        </div>
+    </div>
+    <script>
+        const title = document.getElementById('title');
+        const firstname = document.getElementById('firstname');
+        const lastname = document.getElementById('lastname');
+        const signup = document.getElementById('signup');
+        //const signin = document.getElementById('signin');
+        const login = document.getElementById('login');
+        const register = document.getElementById('register');
+
+        signup.onclick = function () {
+            title.innerHTML = "Sign Up";
+            firstname.style.display = "block";
+            lastname.style.display = "block";
+            login.style.display = "none";
+            register.style.display = "block";
+        }
+        register.onclick = function () {
+            title.innerHTML = "Login";
+            firstname.style.display = "none";
+            lastname.style.display = "none";
+            login.style.display = "block";
+            register.style.display = "none";
+        }
+
+
+
+    </script>
+</body>
+</html>
